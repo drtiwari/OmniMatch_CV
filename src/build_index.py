@@ -22,27 +22,27 @@ def build_production_index(config_path):
     cache_dir = cfg["model"]["cache_dir"]
     batch_size = cfg["model"]["batch_size"]
 
-    gallery_folder = cfg["paths"]["gallery_folder"]
-    output_dir = cfg["paths"]["output_dir"]
+    train_dir = cfg["paths"]["train_dir"]
+    index_dir = cfg["paths"]["index_dir"]
 
     # 3. Initialize Production Components
-    os.makedirs(output_dir, exist_ok=True)
+    os.makedirs(index_dir, exist_ok=True)
     embedder = ProductionEmbedder(model_name, cache_dir)
 
     image_paths = [
-        os.path.join(gallery_folder, f)
-        for f in os.listdir(gallery_folder)
+        os.path.join(train_dir, f)
+        for f in os.listdir(train_dir)
         if f.lower().endswith((".png", ".jpg", ".jpeg"))
     ]
 
     if not image_paths:
-        print(f"Error: No images found in {gallery_folder}")
+        print(f"Error: No images found in {train_dir}")
         return
 
     all_embeddings = []
     metadata = []
 
-    print(f"Indexing {len(image_paths)} reference images from {gallery_folder}...")
+    print(f"Indexing {len(image_paths)} reference images from {train_dir}...")
 
     # 4. Batched Processing for GPU efficiency
     for i in range(0, len(image_paths), batch_size):
@@ -68,11 +68,11 @@ def build_production_index(config_path):
     index.add(final_embeddings)
 
     # Save Artifacts
-    faiss.write_index(index, os.path.join(output_dir, "gallery.index"))
-    with open(os.path.join(output_dir, "metadata.json"), "w") as f:
+    faiss.write_index(index, os.path.join(index_dir, "gallery.index"))
+    with open(os.path.join(index_dir, "metadata.json"), "w") as f:
         json.dump(metadata, f)
 
-    print(f"✅ Indexing complete. Files saved to {output_dir}")
+    print(f"Indexing complete. Files saved to {index_dir}")
 
 
 if __name__ == "__main__":

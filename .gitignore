@@ -22,20 +22,15 @@ models/
 # Ignore everything under data/
 data/*
 
-# Keep the folders
-!data/gallery/
-!data/output/
-!data/tests/
+# Keep specific subfolders
+!data/{train,tests,indexes,results}/
 
-# Ignore everything inside them
-data/gallery/*
-data/output/*
-data/tests/*
+# Ignore everything inside those subfolders
+data/{train,tests,indexes,results}/*
 
 # But keep the placeholder files
-!data/gallery/.gitkeep
-!data/output/.gitkeep
-!data/tests/.gitkeep
+!data/{train,tests,indexes,results}/.gitkeep
+
 # --- IDE Settings ---
 # VS Code
 .vscode/

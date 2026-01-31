@@ -11,6 +11,7 @@ detection:
   iou_threshold: 0.3
 
 paths:
-  gallery_folder: "data/gallery/craters"
-  output_dir: "data/output/craters"
-  test_dir: "data/tests/craters/image_1.png"
+  train_dir: "data/train/craters"        
+  test_dir: "data/tests/craters"         
+  index_dir: "data/indexes/craters" 
+  result_dir: "data/results/craters"

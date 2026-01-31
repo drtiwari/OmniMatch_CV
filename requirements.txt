@@ -8,3 +8,5 @@ opencv-python
 pillow
 pyyaml
 numpy
+streamlit
+streamlit-cropper

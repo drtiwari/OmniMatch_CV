@@ -1,8 +1,9 @@
 # app.pipeline.py
 import os
 import faiss
-import numpy as np
 import yaml
+import json
+import numpy as np
 from PIL import Image
 from src.img_preprocessing import preprocess
 
@@ -21,19 +22,22 @@ class DetectionPipeline:
         self.cfg_paths = full_cfg["paths"]
         self.embedder = embedder
         self.index = None
+        self.metadata = None
 
     def load_index(self):
-        """
-        Loads the FAISS index using the path specified in config.yaml.
-        """
-        index_file = os.path.join(self.cfg_paths["output_dir"], "gallery.index")
-        if not os.path.exists(index_file):
+        """Loads FAISS index and metadata from the flattened index_dir."""
+        index_path = os.path.join(self.cfg_paths["index_dir"], "gallery.index")
+        meta_path = os.path.join(self.cfg_paths["index_dir"], "metadata.json")
+
+        if not os.path.exists(index_path) or not os.path.exists(meta_path):
             raise FileNotFoundError(
-                f"Index not found at {index_file}. Run build_index.py first."
+                f"Index files not found in {self.cfg_paths['index_dir']}"
             )
 
-        self.index = faiss.read_index(index_file)
-        print(f"✅ Loaded FAISS index from {index_file}")
+        self.index = faiss.read_index(index_path)
+        with open(meta_path, "r") as f:
+            self.metadata = json.load(f)
+        print(f"Pipeline: Loaded index with {self.index.ntotal} vectors.")
 
     def _nms(self, detections, iou_threshold):
         """
@@ -75,7 +79,6 @@ class DetectionPipeline:
         batch_size = self.cfg_model["batch_size"]
 
         # Calculate steps correctly to include the edge case where W/H == size
-        # We use max(1, ...) to ensure at least one window is processed
         x_end = max(1, W - size + 1)
         y_end = max(1, H - size + 1)
 
@@ -94,7 +97,9 @@ class DetectionPipeline:
 
                 # Upscale to 224 for DINOv3 features
                 if size != 224:
-                    crop = crop.resize((224, 224), Image.Resampling.NEAREST)
+                    crop = crop.resize(
+                        (224, 224), Image.Resampling.NEAREST
+                    )  # BICUBIC, BILINEAR
 
                 # Preprocess (Ensure this matches build_index.py exactly)
                 # batch_images.append(preprocess(crop))
