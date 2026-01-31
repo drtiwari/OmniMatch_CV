@@ -1,0 +1,10 @@
+fastapi
+faiss-cpu
+uvicorn
+python-multipart
+torch
+transformers
+opencv-python
+pillow
+pyyaml
+numpy

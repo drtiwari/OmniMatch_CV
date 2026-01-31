@@ -1,0 +1,16 @@
+model:
+  name: "facebook/dinov3-vitb16-pretrain-lvd1689m"
+  cache_dir: "models/dinov3-vitb16"
+  batch_size: 512
+
+detection:
+  size: 64 #224
+  stride: 16 #224
+  threshold: 0.78 #0.60
+  use_nms: true
+  iou_threshold: 0.3
+
+paths:
+  gallery_folder: "data/gallery/craters"
+  output_dir: "data/output/craters"
+  test_dir: "data/tests/craters/image_1.png"

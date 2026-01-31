@@ -1,0 +1,60 @@
+# --- Python & Runtime ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual Environments ---
+# Ignore the environment folder you created
+venv/
+env/
+.venv/
+.env
+
+# --- Local LLM Weights (CRITICAL) ---
+# Prevents uploading gigabytes of model files
+local_models/
+models/
+*.safetensors
+*.bin
+*.pth
+*.gguf
+
+# Ignore everything under data/
+data/*
+
+# Keep the folders
+!data/gallery/
+!data/output/
+!data/tests/
+
+# Ignore everything inside them
+data/gallery/*
+data/output/*
+data/tests/*
+
+# But keep the placeholder files
+!data/gallery/.gitkeep
+!data/output/.gitkeep
+!data/tests/.gitkeep
+# --- IDE Settings ---
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+
+# --- Gradio ---
+# Folder where Gradio saves flagged/bookmarked outputs
+flagged/
+
+# --- Temporary & Input Files ---
+# Ignore test documents so you don't leak private PDFs/Images
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.zip
+
+# --- Logs & System ---
+*.log
+.DS_Store
+thumbs.db
