@@ -11,7 +11,7 @@ detection:
   iou_threshold: 0.3
 
 paths:
-  train_dir: "data/train/craters"        
-  test_dir: "data/tests/craters"         
-  index_dir: "data/indexes/craters" 
-  result_dir: "data/results/craters"
+  train_dir: "data/train/grids"        
+  test_dir: "data/tests/grids"         
+  index_dir: "data/indexes/grids" 
+  result_dir: "data/results/grids"

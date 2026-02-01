@@ -12,7 +12,6 @@ env/
 
 # --- Local LLM Weights (CRITICAL) ---
 # Prevents uploading gigabytes of model files
-local_models/
 models/
 *.safetensors
 *.bin
@@ -23,13 +22,22 @@ models/
 data/*
 
 # Keep specific subfolders
-!data/{train,tests,indexes,results}/
+!data/train/
+!data/tests/
+!data/indexes/
+!data/results/
 
 # Ignore everything inside those subfolders
-data/{train,tests,indexes,results}/*
+data/train/*
+data/tests/*
+data/indexes/*
+data/results/*
 
 # But keep the placeholder files
-!data/{train,tests,indexes,results}/.gitkeep
+!data/train/.gitkeep
+!data/tests/.gitkeep
+!data/indexes/.gitkeep
+!data/results/.gitkeep
 
 # --- IDE Settings ---
 # VS Code
